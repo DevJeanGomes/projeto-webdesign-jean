@@ -1,0 +1,716 @@
+/* ===== 1. Variáveis de design ===== */
+:root {
+  /* verdes-azulados */
+  --verde-950: #071f1e;
+  --verde-900: #0a2e2c;
+  --verde-800: #0d4b47;
+  --verde: #0f766e;
+  --verde-claro: #5fd0c3;
+  --menta: #e6f3f1;
+  /* neutros */
+  --grafite: #1f2326;
+  --cinza-100: #f4f6f5;
+  --cinza-200: #e3e8e6;
+  --cinza-300: #cdd5d2;
+  --cinza-600: #566066;
+  --branco: #ffffff;
+  /* detalhe */
+  --ouro: #e0ac3f;
+  --ouro-claro: #f0c25e;
+  /* formas e sombras */
+  --raio: 0.75rem;
+  --sombra-suave: 0 10px 30px rgba(10, 46, 44, 0.08);
+  --sombra-forte: 0 24px 50px rgba(10, 46, 44, 0.18);
+  --fonte: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* ===== 2. Base ===== */
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===== 3. Reset leve e tipografia ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5rem; /* compensa o topo fixo nos links âncora */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--grafite);
+  background: var(--branco);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+address {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+/* ===== 4. Classes utilitárias ===== */
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/* Contêiner central: 1040px de largura útil, com margem nas telas pequenas */
+.container {
+  width: min(100% - 2.5rem, 65rem);
+  margin-inline: auto;
+}
+
+/* ===== 5. Botões ===== */
+.btn-primario {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border: 2px solid var(--ouro);
+  border-radius: 0.375rem;
+  background: var(--ouro);
+  color: var(--grafite);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primario:hover {
+  background: var(--ouro-claro);
+  border-color: var(--ouro-claro);
+}
+
+/* ===== 6. Topo (header + nav) ===== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--branco);
+  box-shadow: 0 1px 0 var(--cinza-200), 0 6px 20px rgba(10, 46, 44, 0.06);
+}
+
+.cabecalho-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.menu-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.menu-lista a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu-lista a:hover {
+  color: var(--verde);
+}
+
+.menu-lista .btn-nav {
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--verde);
+  border-radius: 0.375rem;
+  color: var(--verde);
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-lista .btn-nav:hover {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+/* ===== 7. Hero (fundo verde-azulado, duas colunas com Grid) ===== */
+.hero {
+  padding-block: 5rem 8rem; /* espaço extra para a faixa de números sobrepor */
+  color: var(--branco);
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgba(95, 208, 195, 0.22), transparent 60%),
+    linear-gradient(135deg, var(--verde-900), var(--verde-800));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.hero-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero-texto .hero-etiqueta {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+
+.hero-texto h1 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 2.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-texto p {
+  max-width: 30rem;
+  font-size: 1.125rem;
+  color: #cfe3e0;
+}
+
+/* moldura dourada deslocada atrás da imagem */
+.hero-imagem {
+  position: relative;
+}
+
+.hero-imagem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ouro);
+  border-radius: 1rem;
+  transform: translate(1rem, 1rem);
+}
+
+.hero-imagem img {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: var(--sombra-forte);
+}
+
+/* ===== 8. Números (cartão branco sobreposto ao hero, 3 colunas) ===== */
+.numeros {
+  position: relative;
+  z-index: 1;
+  margin-top: -4rem;
+}
+
+.numeros-lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2.25rem 1rem;
+  border-radius: 1rem;
+  background: var(--branco);
+  box-shadow: var(--sombra-forte);
+  text-align: center;
+}
+
+.numeros-lista li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 1rem;
+}
+
+.numeros-lista li + li {
+  border-left: 1px solid var(--cinza-200);
+}
+
+.numero {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--verde);
+}
+
+.numero-legenda {
+  font-size: 0.9375rem;
+  color: var(--cinza-600);
+}
+
+/* ===== 9. Seções em geral e cartões ===== */
+.secao {
+  padding-block: 5rem;
+}
+
+.secao-alternada {
+  background: var(--menta);
+}
+
+.secao-escura {
+  color: var(--branco);
+  background: linear-gradient(160deg, var(--verde-900), var(--verde-800));
+}
+
+.secao-escura :focus-visible {
+  outline-color: var(--ouro);
+}
+
+.secao-titulo {
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* barra dourada sob os títulos de seção */
+.secao-titulo::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  border-radius: 2px;
+  background: var(--ouro);
+}
+
+/* Título direto da seção: centralizado (nos diferenciais ele fica dentro do texto, à esquerda) */
+.secao > .container > .secao-titulo {
+  margin-bottom: 2.75rem;
+  text-align: center;
+}
+
+.diferenciais-intro .secao-titulo::after {
+  margin-inline: 0;
+}
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--cinza-200);
+  border-top: 3px solid var(--ouro);
+  border-radius: 0.5rem;
+  background: var(--branco);
+  box-shadow: var(--sombra-suave);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--sombra-forte);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.card-icone {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--menta);
+}
+
+.card h3 {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.card p {
+  font-size: 0.9375rem;
+  color: var(--cinza-600);
+}
+
+/* ===== 10. Por que a JCPG (texto + linha do tempo de diferenciais) ===== */
+.diferenciais-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+  gap: 4rem;
+}
+
+.diferenciais-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diferenciais-intro p {
+  max-width: 28rem;
+  font-size: 1.0625rem;
+  color: var(--cinza-600);
+}
+
+.diferenciais-lista li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  padding-bottom: 2rem;
+}
+
+.diferenciais-lista li:last-child {
+  padding-bottom: 0;
+}
+
+/* linha vertical ligando os ícones */
+.diferenciais-lista li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 3.5rem;
+  bottom: 0;
+  left: calc(1.75rem - 1px);
+  width: 2px;
+  background: var(--cinza-300);
+}
+
+.dif-icone {
+  position: relative;
+  z-index: 1;
+  grid-row: 1 / 3;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.8rem;
+  border: 2px solid var(--ouro);
+  border-radius: 50%;
+  background: var(--branco);
+}
+
+.diferenciais-lista h3 {
+  align-self: end;
+  font-size: 1.125rem;
+}
+
+.diferenciais-lista p {
+  font-size: 0.9375rem;
+  color: var(--cinza-600);
+}
+
+/* ===== 11. Depoimentos ===== */
+.depoimento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 3.5rem 1.75rem 1.75rem;
+  border: 1px solid var(--cinza-200);
+  border-radius: var(--raio);
+  background: var(--cinza-100);
+}
+
+/* aspas decorativas */
+.depoimento::before {
+  content: "\201C";
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  font: 700 4.5rem/0.6 Georgia, "Times New Roman", serif;
+  color: var(--ouro);
+}
+
+.depoimento blockquote {
+  margin: 0;
+}
+
+.depoimento blockquote p {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.depoimento figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--cinza-600);
+}
+
+.depoimento figcaption strong {
+  display: block;
+  color: var(--grafite);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--branco);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* ===== 12. Contato (formulário sobre fundo escuro) ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 0.375rem;
+  background: var(--branco);
+  color: var(--grafite);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+
+.formulario textarea {
+  min-height: 8rem;
+}
+
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+  color: var(--cinza-600);
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  border-color: var(--ouro);
+}
+
+.formulario .btn-primario {
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== 13. Rodapé (3 colunas, fundo escuro) ===== */
+.rodape {
+  padding-block: 3rem 2rem;
+  background: var(--verde-950);
+  color: #a9c2bf;
+}
+
+.rodape-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.rodape-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rodape-marca .logo {
+  color: var(--branco);
+}
+
+.rodape-contato a {
+  color: var(--branco);
+}
+
+.rodape-contato a:hover {
+  color: var(--ouro);
+}
+
+.rodape-aviso {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.redes-sociais {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ícones escuros dentro de círculos brancos */
+.redes-sociais li > a,
+.redes-sociais li > img {
+  display: inline-flex;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--branco);
+}
+
+.redes-sociais a {
+  transition: background-color 0.2s;
+}
+
+.redes-sociais a:hover {
+  background: var(--ouro);
+}
+
+.redes-sociais img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.redes-sociais li > img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.copyright {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #86a5a1;
+}
+
+/* ===== 14. Responsivo (telas menores) ===== */
+@media (max-width: 60rem) {
+  .hero {
+    padding-block: 3.5rem 6.5rem;
+  }
+
+  .hero-grid,
+  .grade-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 3rem;
+  }
+
+  .numeros-lista {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .numeros-lista li + li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cinza-200);
+    border-left: 0;
+  }
+
+  .secao {
+    padding-block: 3.5rem;
+  }
+
+  .diferenciais-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .rodape-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .cabecalho-flex {
+    flex-direction: column;
+    padding-block: 1rem;
+    gap: 0.75rem;
+  }
+
+  .menu-lista {
+    justify-content: center;
+    gap: 1rem 1.25rem;
+  }
+}
